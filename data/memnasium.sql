@@ -145,6 +145,8 @@ INSERT INTO "groups" VALUES(86,'Sponge grounds','Sponge aggregations and the ree
 INSERT INTO "groups" VALUES(87,'Eelgrass','Eelgrass beds and the nearshore vegetated habitats they are compared with, especially understory kelp: where each grows, the conditions in them, and the fish that use them and how. Anything about eelgrass, or eelgrass set against kelp, belongs here; what limits kelp on its own stays in Kelp environmental controls, and canopy kelps stay in Canopy kelp species.');
 INSERT INTO "groups" VALUES(88,'Rockfish habitat','Where rockfish are and which seafloor features predict them. So far that means the habitat models from the BC longline surveys: slope, FBPI and distance to rock substrate are the important predictors across every model. Rockfish favour steep slopes, valleys over ridges, and short distances to rock. Anything about where rockfish live and what predicts it goes here. Definitions of the terrain metrics themselves go in Seafloor terrain metrics.');
 INSERT INTO "groups" VALUES(89,'Seafloor terrain metrics','The measures used to describe seafloor shape from bathymetry, defined independently of any species that uses them. Curvature is the rate of change of slope, and its sign separates convex, concave and flat. Rugosity is surface complexity: contoured distance divided by planar distance. The fine bathymetric position index (FBPI) is negative for valleys, positive for ridges and zero for flats or constant slopes. Anything about defining or computing a seafloor terrain measure goes here. What a measure predicts for a particular animal goes in that animal''s group.');
+INSERT INTO "groups" VALUES(90,'Rockfish reproduction','How rockfish mate, carry and release young, and the limits on the larvae released. Fertilization: internal, with sperm storage separating mating from fertilization. Gestation: one to two months, embryos in some species fed by the mother, possibly on reabsorbed eggs and dead embryos, eggs hatching a few days before parturition. Parturition: females hiding a few days beforehand and releasing only at night, usually in the season of peak productivity, the period running from a month to year-round but typically a few months. Multiple brooding is found only in species south of central California. Larvae: surviving up to about 18 °C. Anything about rockfish mating, gestation, releasing young or early larval tolerances belongs here.');
+INSERT INTO "groups" VALUES(91,'Rockfish movement and behaviour','How far rockfish move and when they are active. Daily cycles: most active by day and quiet at night, with spikes at dusk or dawn and some species active at night, and some species rising nearer the surface at night. Range: home ranges that shrink as habitat quality improves, strong homing, with a yellowtail displaced 23 km finding its way back to its wreck, some species moving seasonally, and semi-pelagic species covering large distances, one yellowtail travelling 1400 km from Alaska to Washington. Population isolation: some populations so small that their species-specific parasites work as natural tags. Which seafloor features predict where rockfish are belongs in Rockfish habitat.');
 CREATE TABLE miss (
     id             INTEGER PRIMARY KEY,
     recall_pair_id INTEGER NOT NULL REFERENCES recall_pair(id),
@@ -1355,6 +1357,23 @@ INSERT INTO "note" VALUES(889,54,'Rockfish presence and abundance was negatively
 INSERT INTO "note" VALUES(890,54,'For the rockfish SDMs slope, FBPI, and distance to rock substrate were important across all models.','2026-11-11');
 INSERT INTO "note" VALUES(891,54,'Steeper slopes were associated with higher presence and abundance of rockfish.','2026-11-11');
 INSERT INTO "note" VALUES(892,54,'As distance to rock increases, abundance in rockfish decreases.','2026-11-11');
+INSERT INTO "note" VALUES(893,55,'The maximum temperature at which rockfish larva can survive is about 18C','2026-11-25');
+INSERT INTO "note" VALUES(894,55,'Rockfish are internal fertilizers and bear live young.','2026-11-25');
+INSERT INTO "note" VALUES(895,55,'Some rockfish derive nutrients from their mother while developing as embryos.','2026-11-25');
+INSERT INTO "note" VALUES(896,55,'Some of that maternal nutrition may very well be reabsorbed eggs and dead embryos.','2026-11-25');
+INSERT INTO "note" VALUES(897,55,'Rockfish exhibit sperm storage.','2026-11-25');
+INSERT INTO "note" VALUES(898,55,'Only rockfish south of central california exhibit multiple brooding.','2026-11-25');
+INSERT INTO "note" VALUES(899,55,'Rockfish gestation takes one to two months and eggs hatch a few days before paturation.','2026-11-25');
+INSERT INTO "note" VALUES(900,55,'Female rockfish hide a few days before paturation and seem to only paturate at night.','2026-11-25');
+INSERT INTO "note" VALUES(901,55,'For most species of rockfish, paturation happens during the season with peak productivity.','2026-11-25');
+INSERT INTO "note" VALUES(902,55,'The paturation period for a given species can last from 1 month to all year round but is typically a few months.','2026-11-25');
+INSERT INTO "note" VALUES(903,55,'Many rockfish have home ranges. The size of the home range seems to depend on the quality of the habitat with better habitat leading to smaller ranges.','2026-11-25');
+INSERT INTO "note" VALUES(904,55,'Some rockfish are seasonal movers.','2026-11-25');
+INSERT INTO "note" VALUES(905,55,'Some rockfish form such small populations that their parasites (the specific species) act as natural tags.','2026-11-25');
+INSERT INTO "note" VALUES(906,55,'One yellowtail rockfish moved 1400km between Alaska and Washington. So the semi-pelagic species can move quite a lot.','2026-11-25');
+INSERT INTO "note" VALUES(907,55,'Some rockfish have considerable homing capabilities with a yellowtail displaced 23 km from the wreck it lived in finding its way back.','2026-11-25');
+INSERT INTO "note" VALUES(908,55,'Many rockfish show diel patterns. Largely active during the day and quiet at night, activity can spike at dusk or dawn and some species are active at night.','2026-11-25');
+INSERT INTO "note" VALUES(909,55,'Some rockfish species have diel patterns in depth and are usually closer to the surface at night. ','2026-11-25');
 CREATE TABLE placement (
     id          INTEGER PRIMARY KEY,
     note_id     INTEGER NOT NULL REFERENCES note(id),
@@ -2256,6 +2275,23 @@ INSERT INTO "placement" VALUES(891,892,88,0);
 INSERT INTO "placement" VALUES(892,886,89,0);
 INSERT INTO "placement" VALUES(893,887,89,0);
 INSERT INTO "placement" VALUES(894,888,89,0);
+INSERT INTO "placement" VALUES(895,893,90,0);
+INSERT INTO "placement" VALUES(896,894,90,0);
+INSERT INTO "placement" VALUES(897,895,90,0);
+INSERT INTO "placement" VALUES(898,896,90,0);
+INSERT INTO "placement" VALUES(899,897,90,0);
+INSERT INTO "placement" VALUES(900,898,90,0);
+INSERT INTO "placement" VALUES(901,899,90,0);
+INSERT INTO "placement" VALUES(902,900,90,0);
+INSERT INTO "placement" VALUES(903,901,90,0);
+INSERT INTO "placement" VALUES(904,902,90,0);
+INSERT INTO "placement" VALUES(905,903,91,0);
+INSERT INTO "placement" VALUES(906,904,91,0);
+INSERT INTO "placement" VALUES(907,905,91,0);
+INSERT INTO "placement" VALUES(908,906,91,0);
+INSERT INTO "placement" VALUES(909,907,91,0);
+INSERT INTO "placement" VALUES(910,908,91,0);
+INSERT INTO "placement" VALUES(911,909,91,0);
 CREATE TABLE recall_pair (
     id               INTEGER PRIMARY KEY,
     placement_id     INTEGER NOT NULL REFERENCES placement(id),
@@ -3687,6 +3723,25 @@ INSERT INTO "recall_pair" VALUES(1420,893,'Rugosity is an index of what?','Surfa
 INSERT INTO "recall_pair" VALUES(1421,893,'Rugosity is calculated how?','Contoured distance ÷ planar distance',4,0);
 INSERT INTO "recall_pair" VALUES(1422,894,'FBPI stands for what?','Fine bathymetric position index',3,0);
 INSERT INTO "recall_pair" VALUES(1423,894,'FBPI: negative, positive and zero values mean what?','Negative valleys, positive ridges, 0 flat or constant slope',3,0);
+INSERT INTO "recall_pair" VALUES(1424,895,'Rockfish larvae survive up to roughly what maximum temperature?','About 18 °C',0,0);
+INSERT INTO "recall_pair" VALUES(1425,896,'Rockfish fertilization and birth: how does each work?','Internal fertilization; live young',0,0);
+INSERT INTO "recall_pair" VALUES(1426,897,'Some rockfish embryos supplement their yolk how while developing?','Nutrients from the mother',0,0);
+INSERT INTO "recall_pair" VALUES(1427,898,'Reabsorbed eggs and dead embryos may end up as what, in rockfish?','Nutrition for developing embryos, via the mother',0,0);
+INSERT INTO "recall_pair" VALUES(1428,899,'Rockfish females can store what after mating?','Sperm',0,0);
+INSERT INTO "recall_pair" VALUES(1429,900,'Rockfish multiple brooding is found only where?','South of central California',0,0);
+INSERT INTO "recall_pair" VALUES(1430,901,'Rockfish gestation lasts how long?','1–2 months',0,0);
+INSERT INTO "recall_pair" VALUES(1431,901,'Rockfish eggs hatch when, relative to parturition?','A few days before',0,0);
+INSERT INTO "recall_pair" VALUES(1432,902,'Female rockfish do what in the days before parturition?','Hide',0,0);
+INSERT INTO "recall_pair" VALUES(1433,902,'Rockfish parturition happens at what time of day?','Night, apparently only',0,0);
+INSERT INTO "recall_pair" VALUES(1434,903,'Most rockfish species give birth during which season?','Peak productivity',0,0);
+INSERT INTO "recall_pair" VALUES(1435,904,'A rockfish species'' parturition period lasts how long?','Typically a few months; ranges 1 month to year-round',0,0);
+INSERT INTO "recall_pair" VALUES(1436,905,'Rockfish home range size changes how with habitat quality?','Better habitat → smaller range',0,0);
+INSERT INTO "recall_pair" VALUES(1437,906,'Some rockfish species shift location on what cycle?','Seasonally',0,0);
+INSERT INTO "recall_pair" VALUES(1438,907,'Some rockfish populations are small enough that what works as a natural tag?','Their species-specific parasites',0,0);
+INSERT INTO "recall_pair" VALUES(1439,908,'One yellowtail rockfish was recorded moving how far, between where?','~1400 km, Alaska ↔ Washington',0,0);
+INSERT INTO "recall_pair" VALUES(1440,909,'A yellowtail rockfish displaced from its home wreck found its way back from how far?','23 km',0,0);
+INSERT INTO "recall_pair" VALUES(1441,910,'Rockfish daily activity pattern, for most species?','Active by day, quiet at night, spikes at dusk/dawn; some species nocturnal',0,0);
+INSERT INTO "recall_pair" VALUES(1442,911,'Some rockfish species sit nearer the surface at what time of day?','Night',0,0);
 CREATE TABLE source (
     id          INTEGER PRIMARY KEY,
     author      TEXT NOT NULL,          -- primary author
@@ -3747,6 +3802,7 @@ INSERT INTO "source" VALUES(51,'Dayton',1985,'Ecology of Kelp Communities');
 INSERT INTO "source" VALUES(52,'Johnson',2003,'A Survey of Fish Assemblages in Eelgrass and Kelp Habitats of Southeastern Alaska');
 INSERT INTO "source" VALUES(53,'Maldonado',2016,'Sponge Grounds as Key Marine Habitats: A Synthetic Review of Types, Structure, Functional Roles, and Conservation Concerns');
 INSERT INTO "source" VALUES(54,'Carrasquilla-Henao',2019,'Predicting important rockfish (Sebastes spp.) habitat from large-scale longline surveys for southern British Columbia, Canada');
+INSERT INTO "source" VALUES(55,'Love',2002,'The Rockfishes of the Northeast Pacific');
 CREATE UNIQUE INDEX placement_roll ON placement (note_id) WHERE group_id IS NULL;
 CREATE INDEX draw_day_idx ON draw (day);
 COMMIT;
