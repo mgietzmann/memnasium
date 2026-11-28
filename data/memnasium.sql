@@ -148,6 +148,7 @@ INSERT INTO "groups" VALUES(88,'Rockfish habitat','Where rockfish are and which 
 INSERT INTO "groups" VALUES(89,'Seafloor terrain metrics','The measures used to describe seafloor shape from bathymetry, defined independently of any species that uses them. Curvature is the rate of change of slope, and its sign separates convex, concave and flat. Rugosity is surface complexity: contoured distance divided by planar distance. The fine bathymetric position index (FBPI) is negative for valleys, positive for ridges and zero for flats or constant slopes. Anything about defining or computing a seafloor terrain measure goes here. What a measure predicts for a particular animal goes in that animal''s group.');
 INSERT INTO "groups" VALUES(90,'Rockfish reproduction','How rockfish mate, carry and release young, and the limits on the larvae released. Fertilization: internal, with sperm storage separating mating from fertilization. Gestation: one to two months, embryos in some species fed by the mother, possibly on reabsorbed eggs and dead embryos, eggs hatching a few days before parturition. Parturition: females hiding a few days beforehand and releasing only at night, usually in the season of peak productivity, the period running from a month to year-round but typically a few months. Multiple brooding is found only in species south of central California. Larvae: surviving up to about 18 °C. Anything about rockfish mating, gestation, releasing young or early larval tolerances belongs here.');
 INSERT INTO "groups" VALUES(91,'Rockfish movement and behaviour','How far rockfish move and when they are active. Daily cycles: most active by day and quiet at night, with spikes at dusk or dawn and some species active at night, and some species rising nearer the surface at night. Range: home ranges that shrink as habitat quality improves, strong homing, with a yellowtail displaced 23 km finding its way back to its wreck, some species moving seasonally, and semi-pelagic species covering large distances, one yellowtail travelling 1400 km from Alaska to Washington. Population isolation: some populations so small that their species-specific parasites work as natural tags. Which seafloor features predict where rockfish are belongs in Rockfish habitat.');
+INSERT INTO "groups" VALUES(92,'Cool Facts about Rockfishes','Standout facts about individual rockfish species from field-guide reading (Love 2002 so far): record sizes and ages, odd physiology, what a species eats and what eats it, species-specific habitat and behaviour quirks. A catch-all for species-level rockfish facts that don''t belong to a mechanism. Facts about how rockfish as a group reproduce, move or choose habitat go in Rockfish reproduction, Rockfish movement and behaviour, and Rockfish habitat.');
 CREATE TABLE miss (
     id             INTEGER PRIMARY KEY,
     recall_pair_id INTEGER NOT NULL REFERENCES recall_pair(id),
@@ -1381,6 +1382,16 @@ INSERT INTO "note" VALUES(906,55,'One yellowtail rockfish moved 1400km between A
 INSERT INTO "note" VALUES(907,55,'Some rockfish have considerable homing capabilities with a yellowtail displaced 23 km from the wreck it lived in finding its way back.','2026-11-25');
 INSERT INTO "note" VALUES(908,55,'Many rockfish show diel patterns. Largely active during the day and quiet at night, activity can spike at dusk or dawn and some species are active at night.','2026-11-25');
 INSERT INTO "note" VALUES(909,55,'Some rockfish species have diel patterns in depth and are usually closer to the surface at night. ','2026-11-25');
+INSERT INTO "note" VALUES(910,55,'Longspine thornyheads are adapted to low oxygen conditions and seem to have enzyme systems adapted to this.','2026-11-28');
+INSERT INTO "note" VALUES(911,55,'Rougheye rockfish are probably one of the longest lived fish on earth. In Alaska they''ve been aged up to 205 years.','2026-11-28');
+INSERT INTO "note" VALUES(912,55,'Pacific Ocean Perch show dramatic and standard diel behavior.','2026-11-28');
+INSERT INTO "note" VALUES(913,55,'Pacific Ocean Perch females migrate offshore and to depth to release young.','2026-11-28');
+INSERT INTO "note" VALUES(914,55,'Shortraker rockfish can get up to 50lbs and 4ft long.','2026-11-28');
+INSERT INTO "note" VALUES(915,55,'Shortraker rockfish in the western Gulf of Alaska have consumed both lanternfishes and squid.','2026-11-28');
+INSERT INTO "note" VALUES(916,55,'In Puget Sound, Puget Sound Rockfish are known to move to deeper water and hide in caves in the winter.','2026-11-28');
+INSERT INTO "note" VALUES(917,55,'Yellowtail Rockfish like to hang out near high relief areas such as cliff faces.','2026-11-28');
+INSERT INTO "note" VALUES(918,55,'Yellowtail show a variety of diel patterns with relation to depth. In some placres they exhibit more classical patterns. In others they reverse it.','2026-11-28');
+INSERT INTO "note" VALUES(919,55,'Juvenile yellowtail are eaten by Chinook salmon.','2026-11-28');
 CREATE TABLE placement (
     id          INTEGER PRIMARY KEY,
     note_id     INTEGER NOT NULL REFERENCES note(id),
@@ -2299,6 +2310,16 @@ INSERT INTO "placement" VALUES(908,906,91,0);
 INSERT INTO "placement" VALUES(909,907,91,0);
 INSERT INTO "placement" VALUES(910,908,91,0);
 INSERT INTO "placement" VALUES(911,909,91,0);
+INSERT INTO "placement" VALUES(912,910,92,0);
+INSERT INTO "placement" VALUES(913,911,92,0);
+INSERT INTO "placement" VALUES(914,912,92,0);
+INSERT INTO "placement" VALUES(915,913,92,0);
+INSERT INTO "placement" VALUES(916,914,92,0);
+INSERT INTO "placement" VALUES(917,915,92,0);
+INSERT INTO "placement" VALUES(918,916,92,0);
+INSERT INTO "placement" VALUES(919,917,92,0);
+INSERT INTO "placement" VALUES(920,918,92,0);
+INSERT INTO "placement" VALUES(921,919,92,0);
 CREATE TABLE recall_pair (
     id               INTEGER PRIMARY KEY,
     placement_id     INTEGER NOT NULL REFERENCES placement(id),
@@ -3749,6 +3770,17 @@ INSERT INTO "recall_pair" VALUES(1439,908,'One yellowtail rockfish was recorded 
 INSERT INTO "recall_pair" VALUES(1440,909,'A yellowtail rockfish displaced from its home wreck found its way back from how far?','23 km',1,0);
 INSERT INTO "recall_pair" VALUES(1441,910,'Rockfish daily activity pattern, for most species?','Active by day, quiet at night, spikes at dusk/dawn; some species nocturnal',1,0);
 INSERT INTO "recall_pair" VALUES(1442,911,'Some rockfish species sit nearer the surface at what time of day?','Night',1,0);
+INSERT INTO "recall_pair" VALUES(1443,912,'Longspine thornyheads are adapted, down to their enzyme systems, to what condition?','Low oxygen',0,0);
+INSERT INTO "recall_pair" VALUES(1444,913,'Rougheye rockfish in Alaska have been aged up to how many years?','205 years',0,0);
+INSERT INTO "recall_pair" VALUES(1445,914,'Pacific Ocean Perch show what kind of diel behaviour?','Dramatic and standard',0,0);
+INSERT INTO "recall_pair" VALUES(1446,915,'Pacific Ocean Perch females go where to release young?','Offshore and to depth',0,0);
+INSERT INTO "recall_pair" VALUES(1447,916,'Shortraker rockfish reach what maximum weight?','50 lb',0,0);
+INSERT INTO "recall_pair" VALUES(1448,916,'Shortraker rockfish reach what maximum length?','4 ft',0,0);
+INSERT INTO "recall_pair" VALUES(1449,917,'Shortraker rockfish in the western Gulf of Alaska have eaten which two prey?','Lanternfishes and squid',0,0);
+INSERT INTO "recall_pair" VALUES(1450,918,'Puget Sound Rockfish in Puget Sound do what in winter?','Move to deeper water and hide in caves',0,0);
+INSERT INTO "recall_pair" VALUES(1451,919,'Yellowtail Rockfish hang out near what kind of terrain?','High relief, such as cliff faces',0,0);
+INSERT INTO "recall_pair" VALUES(1452,920,'Yellowtail Rockfish diel depth patterns differ how from place to place?','Classical in some places, reversed in others',0,0);
+INSERT INTO "recall_pair" VALUES(1453,921,'Juvenile yellowtail rockfish are eaten by which salmon?','Chinook',0,0);
 CREATE TABLE source (
     id          INTEGER PRIMARY KEY,
     author      TEXT NOT NULL,          -- primary author
